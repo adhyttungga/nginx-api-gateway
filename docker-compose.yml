@@ -1,0 +1,35 @@
+version: "1.0.0"
+
+services:
+  app:
+    image: nginx
+    volumes:
+      - "./api-gateway/nginx/:/etc/nginx/conf.d"
+    ports:
+      - "80:80"
+    networks:
+      - nginx-api-gateway
+
+  auth-service:
+    build:
+      context: ./services/auth-service
+      dockerfile: Dockerfile
+    networks:
+      - nginx-api-gateway
+
+  service-1:
+    build:
+      context: ./services/service-1
+      dockerfile: DockerFile
+    networks:
+      - nginx-api-gateway
+
+  service-2:
+    build:
+      context: ./services/service-2
+      dockerfile: DockerFile
+    networks:
+      - nginx-api-gateway
+
+networks:
+  nginx-api-gateway: {}
