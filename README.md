@@ -5,7 +5,7 @@ NGINX API GATEWAY
 
 - Clone the project
 - Run ``` cd nginx-api-gateway ```
-- Run ``` docker-compose up --buiild -d ```
+- Run ``` ./scripts/start.sh ```
 - curl api-gateway.local
 
 Your services are now accessible through these URLs 
@@ -20,3 +20,6 @@ curl --request GET \
   --header 'Authorization: Bearer token'
 ```
 If you don't pass the token or the wrong spelling of the token It will return 401
+
+### Stop Container
+- Run ``` ./scripts/stop.sh ```
